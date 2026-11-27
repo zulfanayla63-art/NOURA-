@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOURA — Camilan Sehat untuk Setiap Harimu</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader (Serif) + Plus Jakarta Sans (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            nourabg: '#FAF8F3',
+            nouracard: '#FFFFFF',
+            nourasoft: '#F3F0E8',
+            nouragreen: {
+              DEFAULT: '#34523E',
+              dark: '#243B2C',
+              mid: '#5B7A64',
+              tint: '#E6EFE8',
+            },
+            nouraink: {
+              DEFAULT: '#1E2620',
+              muted: '#5F6962',
+              subtle: '#8B948D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-nourabg text-nouraink font-sans antialiased selection:bg-nouragreen/20">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-nourabg/95 backdrop-blur-sm border-b border-stone-200/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group">
+        <span class="w-2.5 h-2.5 rounded-full bg-nouragreen-mid inline-block"></span>
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-nouragreen-dark">NOURA</span>
+      </button>
+
+      <!-- Nav Links -->
+      <nav class="flex items-center gap-5 sm:gap-8 text-sm font-medium">
+        <button onclick="navigate('home')" id="nav-home" class="nav-link text-nouraink-muted hover:text-nouragreen-dark transition">Home</button>
+        <button onclick="navigate('about')" id="nav-about" class="nav-link text-nouraink-muted hover:text-nouragreen-dark transition">About</button>
+        <button onclick="navigate('katalog')" id="nav-katalog" class="nav-link text-nouraink-muted hover:text-nouragreen-dark transition">Katalog</button>
+      </nav>
+
+      <!-- Cart Pill -->
+      <button onclick="navigate('keranjang')" class="flex items-center gap-2 bg-nouragreen-tint hover:bg-nouragreen/15 text-nouragreen-dark text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full transition">
+        <span>Keranjang</span>
+        <span id="cart-badge" class="w-5 h-5 rounded-full bg-nouragreen text-white text-xs flex items-center justify-center font-bold">6</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC CONTAINER -->
+  <main id="app" class="min-h-[70vh]"></main>
+
+  <!-- FOOTER (Konsisten di semua halaman) -->
+  <footer class="bg-nouragreen text-white mt-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        <div class="md:col-span-6">
+          <div class="font-serif text-2xl font-bold tracking-wide mb-3">NOURA</div>
+          <p class="text-white/75 text-sm leading-relaxed max-w-xs">
+            Camilan sehat, bahan alami, dibuat dengan sepenuh hati untuk hidup yang lebih baik.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-2.5 text-sm">
+          <div class="font-semibold text-white mb-3">Belanja</div>
+          <div><button onclick="navigate('katalog')" class="text-white/75 hover:text-white transition">Katalog</button></div>
+          <div><button onclick="navigate('keranjang')" class="text-white/75 hover:text-white transition">Keranjang</button></div>
+          <div><button onclick="navigate('payment')" class="text-white/75 hover:text-white transition">Pembayaran</button></div>
+        </div>
+
+        <div class="md:col-span-2 space-y-2.5 text-sm">
+          <div class="font-semibold text-white mb-3">Perusahaan</div>
+          <div><button onclick="navigate('about')" class="text-white/75 hover:text-white transition">Tentang Kami</button></div>
+          <div><button onclick="navigate('about')" class="text-white/75 hover:text-white transition">Kontak</button></div>
+          <div><button onclick="navigate('about')" class="text-white/75 hover:text-white transition">Karier</button></div>
+        </div>
+
+        <div class="md:col-span-2 space-y-2.5 text-sm">
+          <div class="font-semibold text-white mb-3">Ikuti Kami</div>
+          <div><a href="#instagram" onclick="event.preventDefault()" class="text-white/75 hover:text-white transition">Instagram</a></div>
+          <div><a href="#tiktok" onclick="event.preventDefault()" class="text-white/75 hover:text-white transition">TikTok</a></div>
+          <div><a href="#whatsapp" onclick="event.preventDefault()" class="text-white/75 hover:text-white transition">WhatsApp</a></div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-xs text-white/60">
+        © 2026 NOURA. Semua hak dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-nouragreen-dark text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg">
+    Ditambahkan ke keranjang
+  </div>
+
+  <script>
+    // DATA PRODUK NOURA
+    const PRODUCTS = [
+      {
+        id: 'almond-granola-clusters',
+        name: 'Almond Granola Clusters',
+        category: 'Granola',
+        price: 45000,
+        rating: '4,9',
+        reviews: 218,
+        shortDesc: 'Granola panggang dengan almond dan madu',
+        desc: 'Granola panggang berisi almond utuh dan madu murni. Renyah, mengenyangkan, dan tanpa gula tambahan. Cocok untuk sarapan atau camilan di sela aktivitas.',
+        longDesc: 'Granola panggang berisi almond utuh dan madu murni. Renyah, mengenyangkan, dan tanpa gula tambahan. Cocok dinikmati sebagai sarapan, teman kerja, atau camilan sebelum olahraga.',
+        ingredients: 'Rolled oat utuh, kacang almond panggang, madu hutan murni, minyak kelapa, biji bunga matahari, sedikit garam laut.',
+        sizes: ['250 g', '500 g'],
+        nutrition: { calories: '180 kkal', protein: '6 g', sugar: '4 g' },
+        highlights: [
+          'Tanpa pengawet dan pewarna buatan',
+          'Dibuat dalam batch kecil agar selalu segar',
+          'Kemasan zip-lock menjaga kerenyahan'
+        ],
+        img: '../NOURA/assets/images/produk-1.png',
+        bestseller: true
+      },
+      {
+        id: 'dried-mango-slices',
+        name: 'Dried Mango Slices',
+        category: 'Buah Kering',
+        price: 32000,
+        rating: '4,8',
+        reviews: 164,
+        shortDesc: 'Mangga kering tanpa gula tambahan',
+        desc: 'Irisan mangga matang pilihan yang dikeringkan perlahan tanpa tambahan gula pasir.',
+        longDesc: 'Dipilih dari buah mangga harum manis matang pohon lalu dikeringkan dengan suhu terjaga agar rasa manis alami dan aroma buahnya tetap terasa.',
+        ingredients: '100% buah mangga segar pilihan.',
+        sizes: ['150 g', '300 g'],
+        nutrition: { calories: '130 kkal', protein: '1 g', sugar: '14 g' },
+        highlights: [
+          '100% buah asli tanpa gula tambahan',
+          'Tinggi serat alami untuk camilan sore',
+          'Tekstur kenyal lembut tidak keras'
+        ],
+        img: '../NOURA/assets/images/produk-2.png',
+        bestseller: true
+      },
+      {
+        id: 'mixed-nuts-trail-mix',
+        name: 'Mixed Nuts Trail Mix',
+        category: 'Kacang',
+        price: 55000,
+        rating: '4,9',
+        reviews: 192,
+        shortDesc: 'Campuran kacang panggang tanpa garam',
+        desc: 'Perpaduan kacang panggang dan buah kering untuk energi stabil sepanjang hari.',
+        longDesc: 'Campuran kacang almond, mede, biji labu, dan cranberry kering yang dipanggang tanpa garam berlebih maupun minyak jenuh.',
+        ingredients: 'Kacang almond, kacang mede, biji labu panggang, cranberry kering.',
+        sizes: ['200 g', '400 g'],
+        nutrition: { calories: '195 kkal', protein: '7 g', sugar: '5 g' },
+        highlights: [
+          'Sumber lemak baik dan protein nabati',
+          'Dipanggang tanpa garam tambahan',
+          'Praktis dibawa ke kampus atau perjalanan'
+        ],
+        img: '../NOURA/assets/images/produk-3.png',
+        bestseller: true
+      },
+      {
+        id: 'oat-energy-bar',
+        name: 'Oat Energy Bar',
+        category: 'Energy Bar',
+        price: 28000,
+        rating: '4,8',
+        reviews: 147,
+        shortDesc: 'Bar oat dengan kurma dan biji chia',
+        desc: 'Camilan bar padat nutrisi dari oat, kurma, dan biji chia.',
+        longDesc: 'Diracik dari rolled oat, pasta kurma alami, dan biji chia untuk memberikan energi praktis sebelum olahraga atau saat lembur.',
+        ingredients: 'Rolled oat, kurma sukari, biji chia, kacang mete, ekstrak vanila alami.',
+        sizes: ['Isi 6 bar', 'Isi 12 bar'],
+        nutrition: { calories: '150 kkal', protein: '4 g', sugar: '8 g' },
+        highlights: [
+          'Manis alami dari kurma tanpa sirup jagung',
+          'Mengandung biji chia kaya serat & omega-3',
+          'Dikemas satuan agar mudah diselipkan ke tas'
+        ],
+        img: '../NOURA/assets/images/produk-4.png',
+        bestseller: true
+      },
+      {
+        id: 'coconut-chips',
+        name: 'Coconut Chips',
+        category: 'Buah Kering',
+        price: 30000,
+        rating: '4,7',
+        reviews: 98,
+        shortDesc: 'Kelapa panggang renyah, rendah gula',
+        desc: 'Lembaran daging kelapa tua panggang yang renyah dan harum.',
+        longDesc: 'Dipanggang hingga berwarna keemasan dengan sentuhan manis ringan, menghasilkan keripik kelapa yang renyah.',
+        ingredients: 'Daging kelapa pilihan, gula kelapa organik, garam laut.',
+        sizes: ['150 g', '300 g'],
+        nutrition: { calories: '165 kkal', protein: '2 g', sugar: '3 g' },
+        highlights: [
+          'Renyah alami tanpa proses deep-fry',
+          'Rendah gula dengan aroma kelapa panggang',
+          'Cocok dimakan langsung atau jadi topping yogurt'
+        ],
+        img: '../NOURA/assets/images/produk-5.png',
+        bestseller: false
+      },
+      {
+        id: 'dark-choco-almonds',
+        name: 'Dark Choco Almonds',
+        category: 'Kacang',
+        price: 48000,
+        rating: '4,9',
+        reviews: 176,
+        shortDesc: 'Almond berlapis dark chocolate 70%',
+        desc: 'Kacang almond panggang berbalut cokelat hitam 70% kakao.',
+        longDesc: 'Menyatukan renyahnya almond panggang dengan pekatnya dark chocolate 70% yang kaya antioksidan dan tidak terlalu manis.',
+        ingredients: 'Kacang almond panggang, kakao massa 70%, mentega kakao, gula kelapa.',
+        sizes: ['180 g', '360 g'],
+        nutrition: { calories: '185 kkal', protein: '5 g', sugar: '6 g' },
+        highlights: [
+          'Cokelat hitam 70% kakao dengan rasa seimbang',
+          'Renyah di dalam, lembut di luar',
+          'Alternatif camilan cokelat yang lebih bijak'
+        ],
+        img: '../NOURA/assets/images/produk-6.png',
+        bestseller: false
+      },
+      {
+        id: 'berry-yogurt-crisps',
+        name: 'Berry Yogurt Crisps',
+        category: 'Buah Kering',
+        price: 36000,
+        rating: '4,8',
+        reviews: 112,
+        shortDesc: 'Keripik yoghurt dengan buah beri',
+        desc: 'Paduan segar rasa buah beri dan sentuhan yoghurt yang ringan.',
+        longDesc: 'Camilan renyah dengan kombinasi rasa asam-manis buah beri dan kelezatan yoghurt yang menyegarkan.',
+        ingredients: 'Stroberi, bluberi, bubuk yoghurt alami, oat, madu.',
+        sizes: ['150 g', '300 g'],
+        nutrition: { calories: '125 kkal', protein: '3 g', sugar: '7 g' },
+        highlights: [
+          'Rasa segar buah beri yang ringan di lidah',
+          'Tanpa pewarna sintetis mencolok',
+          'Pas untuk camilan siang hari'
+        ],
+        img: '../NOURA/assets/images/produk-7.png',
+        bestseller: false
+      },
+      {
+        id: 'cashew-crunch',
+        name: 'Cashew Crunch',
+        category: 'Kacang',
+        price: 52000,
+        rating: '4,9',
+        reviews: 134,
+        shortDesc: 'Mete panggang dengan sedikit madu',
+        desc: 'Kacang mete utuh panggang dengan lapisan tipis madu alami.',
+        longDesc: 'Kacang mete berkualitas yang dipanggang merata dan diberi sentuhan madu tipis untuk rasa gurih-manis yang pas.',
+        ingredients: 'Kacang mete utuh, madu alami, minyak kelapa, garam laut.',
+        sizes: ['200 g', '400 g'],
+        nutrition: { calories: '190 kkal', protein: '5 g', sugar: '5 g' },
+        highlights: [
+          'Kacang mete utuh pilihan yang gurih',
+          'Lapisan madu tipis tidak lengket berlebih',
+          'Cocok untuk teman minum teh atau kopi'
+        ],
+        img: '../NOURA/assets/images/produk-8.png',
+        bestseller: false
+      }
+    ];
+
+async function loadProductsFromDatabase() {
+  try {
+    const response = await fetch('api/produk.php', {
+      cache: 'no-store'
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok || !Array.isArray(result.data)) {
+      throw new Error('Gagal mengambil data produk.');
+    }
+
+    const oldProducts = PRODUCTS;
+
+    const updatedProducts = result.data.map(row => {
+      const old = oldProducts.find(p => p.id === row.slug) || {};
+      const variants = Array.isArray(row.variants) ? row.variants : [];
+
+      return {
+        ...old,
+
+        // Identitas produk
+        id: row.slug,
+        dbId: Number(row.id),
+
+        // Informasi produk dari database
+        name: row.name,
+        category: row.category || old.category || '',
+        shortDesc: row.short_desc || old.shortDesc || '',
+        desc: row.description || old.desc || '',
+        longDesc: row.description || old.longDesc || '',
+        ingredients: row.ingredients || old.ingredients || '',
+        img: row.image
+          ? row.image
+          : old.img,
+
+        // Status produk
+        bestseller: Number(row.is_bestseller) === 1,
+
+        // Informasi varian
+        variants: variants,
+        sizes: variants.map(v => v.label),
+
+        // Harga mengikuti varian pertama
+        price: variants.length
+          ? Number(variants[0].price)
+          : Number(old.price || 0),
+
+        // Informasi nutrisi
+        nutrition: {
+          ...(old.nutrition || {}),
+          calories: row.calories ?? old.nutrition?.calories ?? '-',
+          protein: row.protein_g ?? old.nutrition?.protein ?? '-',
+          sugar: row.sugar_g ?? old.nutrition?.sugar ?? '-'
+        }
+      };
+    });
+
+    PRODUCTS.splice(0, PRODUCTS.length, ...updatedProducts);
+
+    console.log('Produk berhasil dimuat dari database:', PRODUCTS);
+
+  } catch (error) {
+    console.error('Gagal memuat produk dari database:', error);
+  }
+}
+
+
+async function loadProductsFromDatabase() {
+  try {
+    const response = await fetch('api/produk.php', {
+      cache: 'no-store'
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok || !Array.isArray(result.data)) {
+      throw new Error('Gagal mengambil data produk dari database.');
+    }
+
+    const updatedProducts = result.data.map(row => {
+      const old = PRODUCTS.find(p => p.id === row.slug) || {};
+      const variants = Array.isArray(row.variants) ? row.variants : [];
+
+      return {
+        ...old,
+        dbId: Number(row.id),
+        id: row.slug,
+        name: row.name,
+        category: row.category || old.category || '',
+        shortDesc: row.short_desc || old.shortDesc || '',
+        desc: row.description || old.desc || '',
+        longDesc: row.description || old.longDesc || '',
+        ingredients: row.ingredients || old.ingredients || '',
+        img: row.image || old.img || '',
+        bestseller: Number(row.is_bestseller) === 1,
+
+        variants: variants,
+        sizes: variants.map(v => v.label),
+        price: Number(variants[0]?.price ?? old.price ?? 0),
+
+        nutrition: {
+          calories: row.calories != null
+            ? `${row.calories} kkal`
+            : old.nutrition?.calories || '-',
+
+          protein: row.protein_g != null
+            ? `${row.protein_g} g`
+            : old.nutrition?.protein || '-',
+
+          sugar: row.sugar_g != null
+            ? `${row.sugar_g} g`
+            : old.nutrition?.sugar || '-'
+        }
+      };
+    });
+
+    PRODUCTS.splice(0, PRODUCTS.length, ...updatedProducts);
+
+    // Sesuaikan harga keranjang dengan harga dari database
+    if (typeof state !== 'undefined' && Array.isArray(state.cart)) {
+      state.cart = state.cart.map(item => {
+        const product = PRODUCTS.find(p => p.id === item.productId);
+        const variant = product?.variants?.find(
+          v => v.label === item.variant
+        );
+
+        if (!product || !variant) return item;
+
+        return {
+          ...item,
+          dbId: product.dbId,
+          variantId: Number(variant.id),
+          price: Number(variant.price)
+        };
+      });
+    }
+
+    console.log('Produk berhasil disinkronkan:', PRODUCTS);
+
+  } catch (error) {
+    console.error('Sinkronisasi produk gagal:', error);
+  }
+}
+
+
+    // STATE APLIKASI
+    const state = {
+      page: 'home',
+      selectedProductId: 'almond-granola-clusters',
+      selectedSize: '250 g',
+      detailQty: 1,
+      detailTab: 'deskripsi',
+      category: 'Semua',
+      sortBy: 'terlaris',
+      promoCode: 'NOURA10',
+      promoApplied: true,
+      paymentMethod: 'transfer',
+      ewalletApp: 'GoPay',
+      bankName: 'BCA',
+      orderCompleted: false,
+      cart: [
+        { productId: 'almond-granola-clusters', variant: '250 g', price: 45000, qty: 2 },
+        { productId: 'dried-mango-slices', variant: '150 g', price: 32000, qty: 1 },
+        { productId: 'oat-energy-bar', variant: 'Isi 6 bar', price: 28000, qty: 3 }
+      ]
+    };
+
+    const formatRupiah = (num) => 'Rp' + num.toLocaleString('id-ID');
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function updateCartBadge() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+    }
+
+    
+function addToCart(productId, variant = null, qty = 1) {
+  const prod = PRODUCTS.find(p => p.id === productId);
+
+  if (!prod) return;
+
+  const chosenVariant = variant || prod.sizes[0];
+
+  const variantData = prod.variants?.find(
+    v => v.label === chosenVariant
+  );
+
+  if (!variantData) {
+    alert('Varian produk tidak ditemukan.');
+    return;
+  }
+
+  const stock = Number(variantData.stock || 0);
+
+  if (stock <= 0) {
+    alert('Maaf, stok produk sedang habis.');
+    return;
+  }
+
+  const existing = state.cart.find(
+    c => c.productId === productId &&
+         c.variant === chosenVariant
+  );
+
+  const currentQty = existing ? existing.qty : 0;
+
+  if (currentQty + qty > stock) {
+    alert('Jumlah pembelian melebihi stok yang tersedia.');
+    return;
+  }
+
+  if (existing) {
+    existing.qty += qty;
+    existing.price = Number(variantData.price);
+  } else {
+    state.cart.push({
+      productId: productId,
+      dbId: Number(prod.dbId),
+      variantId: Number(variantData.id),
+      variant: chosenVariant,
+      price: Number(variantData.price),
+      qty: qty
+    });
+  }
+
+  updateCartBadge();
+  render();
+
+  if (typeof showToast === 'function') {
+    showToast('Produk berhasil ditambahkan ke keranjang');
+  }
+}
+
+
+    function navigate(page, productId = null) {
+      state.page = page;
+      if (productId) {
+        const prod = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+        state.selectedProductId = prod.id;
+        state.selectedSize = prod.sizes[0];
+        state.detailQty = 1;
+        state.detailTab = 'deskripsi';
+      }
+      if (page === 'payment') {
+        state.orderCompleted = false;
+      }
+
+      document.querySelectorAll('.nav-link').forEach(el => {
+        el.classList.remove('text-nouragreen-dark', 'font-semibold');
+        el.classList.add('text-nouraink-muted');
+      });
+      const activeNav = document.getElementById(`nav-${page}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-nouraink-muted');
+        activeNav.classList.add('text-nouragreen-dark', 'font-semibold');
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderProductCard(p) {
+      return `
+        <div class="bg-nouracard rounded-2xl border border-stone-200/80 overflow-hidden flex flex-col justify-between hover:border-nouragreen-mid/50 transition">
+          <div>
+            <button onclick="navigate('detail', '${p.id}')" class="block w-full aspect-square overflow-hidden bg-nourasoft">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+            </button>
+            <div class="p-4 pb-2">
+              <button onclick="navigate('detail', '${p.id}')" class="text-left block">
+                <h3 class="font-serif text-lg font-semibold text-nouraink hover:text-nouragreen transition leading-snug">${p.name}</h3>
+              </button>
+              <p class="text-xs text-nouraink-muted mt-1 line-clamp-2 leading-relaxed">${p.shortDesc}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
+            <span class="font-semibold text-sm text-nouraink">${formatRupiah(p.price)}</span>
+            <button onclick="addToCart('${p.id}')" class="bg-nouragreen-mid hover:bg-nouragreen text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+              + Keranjang
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const bestsellers = PRODUCTS.filter(p => p.bestseller);
+      return `
+        <!-- Hero Section -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <span class="inline-block bg-nouragreen-tint text-nouragreen text-xs font-medium px-3.5 py-1.5 rounded-full">
+                100% alami • tanpa gula tambahan
+              </span>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold text-nouraink leading-[1.1] tracking-tight">
+                Camilan sehat untuk setiap harimu
+              </h1>
+              <p class="text-nouraink-muted text-sm sm:text-base leading-relaxed max-w-lg">
+                NOURA membuat camilan dari bahan alami pilihan: renyah, lezat, dan baik untuk tubuh. Tanpa pengawet, tanpa rasa bersalah.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="navigate('katalog')" class="bg-nouragreen-mid hover:bg-nouragreen text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                  Belanja Sekarang
+                </button>
+                <button onclick="navigate('about')" class="bg-white hover:bg-nourasoft text-nouraink border border-stone-200 text-sm font-medium px-5 py-2.5 rounded-lg transition">
+                  Lihat Cerita Kami
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="relative rounded-3xl overflow-hidden bg-[#C7D4C5] aspect-[4/3] shadow-sm">
+                <img src="../NOURA/assets/images/hero.png" />
+                <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-xl shadow-sm flex items-center gap-2 text-xs sm:text-sm">
+                  <span class="text-amber-500 font-bold">★ 4,9</span>
+                  <span class="text-nouraink-muted">dari 2.000+ pelanggan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Feature Strip -->
+        <section class="border-y border-stone-200/80 bg-nouracard/60">
+          <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-nouragreen-tint flex items-center justify-center shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-nouragreen-mid"></span>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-nouraink">Bahan Alami</div>
+                <div class="text-xs text-nouraink-muted">Tanpa pewarna buatan</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-nouragreen-tint flex items-center justify-center shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-nouragreen-mid"></span>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-nouraink">Tanpa Pengawet</div>
+                <div class="text-xs text-nouraink-muted">Segar dari dapur kami</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-nouragreen-tint flex items-center justify-center shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-nouragreen-mid"></span>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-nouraink">Rendah Gula</div>
+                <div class="text-xs text-nouraink-muted">Manis alami dari buah</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-nouragreen-tint flex items-center justify-center shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-nouragreen-mid"></span>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-nouraink">Dikirim Segar</div>
+                <div class="text-xs text-nouraink-muted">Sampai di rumahmu</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Produk Terlaris -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14">
+          <div class="flex items-end justify-between mb-7">
+            <div>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-nouraink">Produk Terlaris</h2>
+              <p class="text-sm text-nouraink-muted mt-1">Favorit pelanggan NOURA minggu ini</p>
+            </div>
+            <button onclick="navigate('katalog')" class="text-sm font-medium text-nouraink hover:text-nouragreen transition">
+              Lihat semua →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${bestsellers.map(renderProductCard).join('')}
+          </div>
+        </section>
+
+        <!-- Banner CTA -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14">
+          <div class="bg-nouragreen rounded-3xl px-7 py-10 sm:px-12 sm:py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Mulai hidup sehat dari camilanmu</h2>
+              <p class="text-white/75 text-sm mt-1.5">Gratis ongkir untuk pembelian di atas Rp250.000.</p>
+            </div>
+            <button onclick="navigate('katalog')" class="bg-white hover:bg-nourasoft text-nouraink text-sm font-semibold px-5 py-2.5 rounded-lg shrink-0 transition">
+              Lihat Katalog
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <!-- Header About -->
+        <section class="max-w-4xl mx-auto px-5 sm:px-8 pt-12 pb-10 text-center">
+          <span class="inline-block bg-nouragreen-tint text-nouragreen text-xs font-medium px-3.5 py-1.5 rounded-full mb-4">
+            Tentang NOURA
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-nouraink leading-[1.15]">
+            Camilan sehat yang dibuat dengan sepenuh hati
+          </h1>
+          <p class="text-nouraink-muted text-sm sm:text-base mt-4 max-w-xl mx-auto leading-relaxed">
+            NOURA lahir dari keyakinan sederhana: makanan ringan seharusnya lezat sekaligus baik untuk tubuh.
+          </p>
+        </section>
+
+        <!-- Wide Kitchen Photo -->
+        <section class="max-w-5xl mx-auto px-5 sm:px-8 pb-16">
+          <div class="rounded-3xl overflow-hidden aspect-[16/9] max-h-[460px] w-full bg-nourasoft">
+            <img src="../NOURA/assets/images/about1.png" alt="Bahan alami NOURA" class="w-full h-full object-cover" />
+          </div>
+        </section>
+
+        <!-- Story Split -->
+        <section class="max-w-5xl mx-auto px-5 sm:px-8 pb-16">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+            <div class="md:col-span-6">
+              <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-nourasoft">
+                <img src="../NOURA/assets/images/about-2.png" alt="Granola panggang batch kecil" class="w-full h-full object-cover" />
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-4">
+              <h2 class="font-serif text-3xl font-semibold text-nouraink">Berawal dari dapur kecil</h2>
+              <p class="text-sm text-nouraink-muted leading-relaxed">
+                Semua dimulai dari satu resep granola buatan sendiri. Kami ingin camilan yang jujur: bahan yang dikenali, rasa alami, dan tanpa tambahan yang tidak perlu.
+              </p>
+              <p class="text-sm text-nouraink-muted leading-relaxed">
+                Kini setiap produk dibuat dalam batch kecil agar selalu segar, dengan bahan dari petani dan pemasok lokal terpercaya.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Nilai yang Kami Pegang -->
+        <section class="bg-nouracard/70 border-t border-stone-200/70 py-14">
+          <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="text-center mb-10">
+              <h2 class="font-serif text-3xl font-semibold text-nouraink">Nilai yang kami pegang</h2>
+              <p class="text-xs sm:text-sm text-nouraink-muted mt-1">Tiga prinsip di setiap produk NOURA</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-nouracard rounded-2xl p-6 border border-stone-200/70">
+                <div class="w-9 h-9 rounded-full bg-nouragreen-tint flex items-center justify-center mb-4">
+                  <span class="w-2.5 h-2.5 rounded-full bg-nouragreen-mid"></span>
+                </div>
+                <h3 class="font-serif text-lg font-semibold text-nouraink mb-1.5">Bahan Alami</h3>
+                <p class="text-xs sm:text-sm text-nouraink-muted leading-relaxed">Kami memilih bahan utuh tanpa pewarna dan perasa buatan.</p>
+              </div>
+              <div class="bg-nouracard rounded-2xl p-6 border border-stone-200/70">
+                <div class="w-9 h-9 rounded-full bg-nouragreen-tint flex items-center justify-center mb-4">
+                  <span class="w-2.5 h-2.5 rounded-full bg-nouragreen-mid"></span>
+                </div>
+                <h3 class="font-serif text-lg font-semibold text-nouraink mb-1.5">Proses Higienis</h3>
+                <p class="text-xs sm:text-sm text-nouraink-muted leading-relaxed">Diproduksi dalam batch kecil dengan standar kebersihan ketat.</p>
+              </div>
+              <div class="bg-nouracard rounded-2xl p-6 border border-stone-200/70">
+                <div class="w-9 h-9 rounded-full bg-nouragreen-tint flex items-center justify-center mb-4">
+                  <span class="w-2.5 h-2.5 rounded-full bg-nouragreen-mid"></span>
+                </div>
+                <h3 class="font-serif text-lg font-semibold text-nouraink mb-1.5">Rendah Gula</h3>
+                <p class="text-xs sm:text-sm text-nouraink-muted leading-relaxed">Rasa manis berasal dari buah dan madu, bukan gula tambahan.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stats Strip -->
+        <section class="bg-nouragreen text-white py-12">
+          <div class="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold">2.000+</div>
+              <div class="text-xs text-white/75 mt-1">Pelanggan setia</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold">100%</div>
+              <div class="text-xs text-white/75 mt-1">Bahan alami</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold">0%</div>
+              <div class="text-xs text-white/75 mt-1">Pengawet</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold">8</div>
+              <div class="text-xs text-white/75 mt-1">Varian produk</div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderKatalog() {
+      const categories = ['Semua', 'Granola', 'Buah Kering', 'Kacang', 'Energy Bar'];
+      let filtered = state.category === 'Semua'
+        ? [...PRODUCTS]
+        : PRODUCTS.filter(p => p.category === state.category);
+
+      if (state.sortBy === 'harga-rendah') filtered.sort((a, b) => a.price - b.price);
+      else if (state.sortBy === 'harga-tinggi') filtered.sort((a, b) => b.price - a.price);
+
+      return `
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10">
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-nouraink">Katalog Produk</h1>
+          <p class="text-sm text-nouraink-muted mt-2">Pilih camilan sehat favoritmu. Semua dibuat dari bahan alami.</p>
+
+          <!-- Filter & Sort Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mt-7 mb-8">
+            <div class="flex flex-wrap items-center gap-2">
+              ${categories.map(cat => {
+                const active = state.category === cat;
+                return `
+                  <button onclick="setCategory('${cat}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition ${
+                    active
+                      ? 'bg-nouragreen-mid text-white border-nouragreen-mid'
+                      : 'bg-nouracard text-nouraink-muted border-stone-200 hover:border-nouragreen-mid'
+                  }">
+                    ${cat}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div>
+              <select onchange="setSort(this.value)" class="bg-nouracard border border-stone-200 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium text-nouraink focus:outline-none focus:border-nouragreen">
+                <option value="terlaris" ${state.sortBy === 'terlaris' ? 'selected' : ''}>Urutkan: Terlaris</option>
+                <option value="harga-rendah" ${state.sortBy === 'harga-rendah' ? 'selected' : ''}>Harga: Terendah</option>
+                <option value="harga-tinggi" ${state.sortBy === 'harga-tinggi' ? 'selected' : ''}>Harga: Tertinggi</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid Produk -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${filtered.map(renderProductCard).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDetail() {
+      const p = PRODUCTS.find(item => item.id === state.selectedProductId) || PRODUCTS[0];
+      const related = PRODUCTS.filter(item => item.id !== p.id).slice(0, 4);
+
+      let tabContent = '';
+      if (state.detailTab === 'deskripsi') {
+        tabContent = `
+          <p class="text-sm text-nouraink-muted leading-relaxed mb-4">${p.longDesc}</p>
+          <ul class="space-y-2 text-sm text-nouraink-muted">
+            ${p.highlights.map(h => `<li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-nouragreen-mid"></span>${h}</li>`).join('')}
+          </ul>
+        `;
+      } else if (state.detailTab === 'komposisi') {
+        tabContent = `
+          <p class="text-sm text-nouraink-muted leading-relaxed">
+            <strong class="text-nouraink">Bahan:</strong> ${p.ingredients}
+          </p>
+        `;
+      } else {
+        tabContent = `
+          <p class="text-sm text-nouraink-muted leading-relaxed">
+            Rating rata-rata <strong class="text-nouraink">${p.rating} / 5</strong> dari ${p.reviews} ulasan pembeli. "Renyahnya pas, manisnya alami, dan bikin kenyang lebih lama."
+          </p>
+        `;
+      }
+
+      return `
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-7">
+          <!-- Breadcrumb -->
+          <div class="text-xs text-nouraink-subtle mb-6 flex items-center gap-2">
+            <button onclick="navigate('katalog')" class="hover:text-nouragreen transition">Katalog</button>
+            <span>/</span>
+            <span class="text-nouraink font-medium">${p.name}</span>
+          </div>
+
+          <!-- Product Main Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-6">
+              <div class="rounded-3xl overflow-hidden bg-nourasoft aspect-square border border-stone-200/70">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+              <span class="inline-block bg-nouragreen-tint text-nouragreen text-xs font-medium px-3 py-1 rounded-full">
+                ${p.category}
+              </span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-nouraink leading-tight">${p.name}</h1>
+              <div class="text-xs sm:text-sm text-nouraink-muted flex items-center gap-1.5">
+                <span class="text-amber-500 font-semibold">★ ${p.rating}</span>
+                <span>${p.reviews} ulasan</span>
+              </div>
+              <p class="text-sm text-nouraink-muted leading-relaxed">${p.desc}</p>
+              <div class="font-serif text-3xl font-semibold text-nouraink pt-1">${formatRupiah(p.price)}</div>
+
+              <!-- Ukuran & Jumlah -->
+              <div class="grid grid-cols-2 gap-4 pt-1">
+                <div>
+                  <label class="block text-xs font-medium text-nouraink-muted mb-2">Ukuran</label>
+                  <div class="flex flex-wrap gap-2">
+                    ${p.sizes.map(sz => {
+                      const active = state.selectedSize === sz;
+                      return `
+                        <button onclick="selectSize('${sz}')" class="px-4 py-2 rounded-lg text-xs font-semibold border transition ${
+                          active
+                            ? 'bg-nouragreen-mid text-white border-nouragreen-mid'
+                            : 'bg-nouracard text-nouraink border-stone-200 hover:border-nouragreen-mid'
+                        }">${sz}</button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-nouraink-muted mb-2">Jumlah</label>
+                  <div class="inline-flex items-center border border-stone-200 bg-nouracard rounded-lg h-9">
+                    <button onclick="changeDetailQty(-1)" class="px-3 text-nouraink-muted hover:text-nouraink">−</button>
+                    <span class="px-3 text-sm font-semibold">${state.detailQty}</span>
+                    <button onclick="changeDetailQty(1)" class="px-3 text-nouraink-muted hover:text-nouraink">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTA Buttons -->
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="addToCart('${p.id}', '${state.selectedSize}', ${state.detailQty})" class="bg-nouragreen-mid hover:bg-nouragreen text-white text-sm font-semibold px-6 py-3 rounded-lg transition">
+                  Tambah ke Keranjang
+                </button>
+                <button onclick="addToCart('${p.id}', '${state.selectedSize}', ${state.detailQty}); navigate('payment');" class="bg-nouracard hover:bg-nourasoft text-nouraink border border-stone-200 text-sm font-semibold px-6 py-3 rounded-lg transition">
+                  Beli Sekarang
+                </button>
+              </div>
+
+              <!-- Nutrition Pills -->
+              <div class="grid grid-cols-3 gap-3 pt-2 max-w-sm">
+                <div class="bg-nouragreen-tint/70 rounded-xl p-3 text-center">
+                  <div class="font-serif text-sm font-bold text-nouraink">${p.nutrition.calories}</div>
+                  <div class="text-[11px] text-nouraink-muted mt-0.5">Kalori</div>
+                </div>
+                <div class="bg-nouragreen-tint/70 rounded-xl p-3 text-center">
+                  <div class="font-serif text-sm font-bold text-nouraink">${p.nutrition.protein}</div>
+                  <div class="text-[11px] text-nouraink-muted mt-0.5">Protein</div>
+                </div>
+                <div class="bg-nouragreen-tint/70 rounded-xl p-3 text-center">
+                  <div class="font-serif text-sm font-bold text-nouraink">${p.nutrition.sugar}</div>
+                  <div class="text-[11px] text-nouraink-muted mt-0.5">Gula</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-nouraink-subtle">*Data gizi contoh per porsi 40 g, sesuaikan dengan produk asli.</p>
+            </div>
+          </div>
+
+          <!-- Tabs Box -->
+          <div class="bg-nouracard rounded-2xl border border-stone-200/80 p-6 sm:p-8 mt-10">
+            <div class="flex gap-6 border-b border-stone-200/80 pb-3 mb-5 text-sm">
+              <button onclick="setDetailTab('deskripsi')" class="pb-1 transition ${state.detailTab === 'deskripsi' ? 'font-semibold text-nouragreen border-b-2 border-nouragreen' : 'text-nouraink-muted hover:text-nouraink'}">Deskripsi</button>
+              <button onclick="setDetailTab('komposisi')" class="pb-1 transition ${state.detailTab === 'komposisi' ? 'font-semibold text-nouragreen border-b-2 border-nouragreen' : 'text-nouraink-muted hover:text-nouraink'}">Komposisi</button>
+              <button onclick="setDetailTab('ulasan')" class="pb-1 transition ${state.detailTab === 'ulasan' ? 'font-semibold text-nouragreen border-b-2 border-nouragreen' : 'text-nouraink-muted hover:text-nouraink'}">Ulasan</button>
+            </div>
+            ${tabContent}
+          </div>
+
+          <!-- Produk Lainnya -->
+          <div class="pt-14">
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nouraink">Produk Lainnya</h2>
+            <p class="text-sm text-nouraink-muted mt-1 mb-6">Camilan sehat lain yang mungkin kamu suka</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${related.map(renderProductCard).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function calculateTotals() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const ongkir = subtotal === 0 || subtotal >= 250000 ? 0 : 15000;
+      const discount = state.promoApplied && subtotal > 0 ? 20000 : 0;
+      const total = Math.max(0, subtotal + ongkir - discount);
+      return { subtotal, ongkir, discount, total };
+    }
+
+    function renderKeranjang() {
+      const totalProduk = state.cart.length;
+      const totalItem = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const { subtotal, ongkir, discount, total } = calculateTotals();
+
+      return `
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10">
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-nouraink">Keranjang Belanja</h1>
+          <p class="text-sm text-nouraink-muted mt-1.5 mb-8">${totalProduk} produk • ${totalItem} item</p>
+
+          ${state.cart.length === 0 ? `
+            <div class="bg-nouracard rounded-2xl border border-stone-200/80 p-10 text-center">
+              <p class="text-nouraink-muted text-sm mb-4">Keranjang belanjamu masih kosong.</p>
+              <button onclick="navigate('katalog')" class="bg-nouragreen-mid hover:bg-nouragreen text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                Jelajahi Katalog
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Cart Items -->
+              <div class="lg:col-span-8 space-y-4">
+                ${state.cart.map((item, idx) => {
+                  const p = PRODUCTS.find(pr => pr.id === item.productId) || PRODUCTS[0];
+                  return `
+                    <div class="bg-nouracard rounded-2xl border border-stone-200/80 p-4 sm:p-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                      <div class="flex items-center gap-4">
+                        <img src="${p.img}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover bg-nourasoft shrink-0" />
+                        <div>
+                          <h3 class="font-serif text-base sm:text-lg font-semibold text-nouraink">${p.name}</h3>
+                          <p class="text-xs text-nouraink-muted">Varian: ${item.variant}</p>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-4 sm:gap-6 ml-auto">
+                        <div class="inline-flex items-center border border-stone-200 rounded-lg h-8 text-xs">
+                          <button onclick="updateCartQty(${idx}, -1)" class="px-2.5 text-nouraink-muted hover:text-nouraink">−</button>
+                          <span class="px-2.5 font-semibold">${item.qty}</span>
+                          <button onclick="updateCartQty(${idx}, 1)" class="px-2.5 text-nouraink-muted hover:text-nouraink">+</button>
+                        </div>
+                        <div class="font-semibold text-sm text-nouraink min-w-[76px] text-right">
+                          ${formatRupiah(item.price * item.qty)}
+                        </div>
+                        <button onclick="removeCartItem(${idx})" class="text-xs text-nouraink-muted hover:text-red-600 transition">
+                          Hapus
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Ringkasan Pesanan -->
+              <div class="lg:col-span-4">
+                <div class="bg-nouracard rounded-2xl border border-stone-200/80 p-6 space-y-4">
+                  <h2 class="font-serif text-xl font-semibold text-nouraink">Ringkasan Pesanan</h2>
+
+                  <div class="space-y-2.5 text-sm border-b border-stone-200/80 pb-4">
+                    <div class="flex justify-between text-nouraink-muted">
+                      <span>Subtotal</span>
+                      <span class="text-nouraink font-medium">${formatRupiah(subtotal)}</span>
+                    </div>
+                    <div class="flex justify-between text-nouraink-muted">
+                      <span>Ongkos kirim</span>
+                      <span class="text-nouraink font-medium">${ongkir === 0 ? 'Gratis' : formatRupiah(ongkir)}</span>
+                    </div>
+                    ${state.promoApplied ? `
+                      <div class="flex justify-between text-nouragreen">
+                        <span>Diskon (${state.promoCode})</span>
+                        <span class="font-medium">−${formatRupiah(discount)}</span>
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <div class="flex justify-between items-center pt-1">
+                    <span class="font-semibold text-sm text-nouraink">Total</span>
+                    <span class="font-bold text-lg text-nouraink">${formatRupiah(total)}</span>
+                  </div>
+
+                  <div class="flex gap-2 pt-1">
+                    <input id="promo-input" type="text" value="${state.promoCode}" placeholder="Kode promo" class="flex-1 border border-stone-200 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-nouragreen" />
+                    <button onclick="applyPromo()" class="bg-nouragreen-dark hover:bg-nouragreen text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
+                      Pakai
+                    </button>
+                  </div>
+
+                  <button onclick="navigate('payment')" class="w-full bg-nouragreen-mid hover:bg-nouragreen text-white text-sm font-semibold py-3 rounded-lg transition">
+                    Lanjut ke Pembayaran
+                  </button>
+
+                  <p class="text-[11px] text-center text-nouraink-subtle">
+                    Gratis ongkir untuk pembelian di atas Rp250.000
+                  </p>
+                </div>
+              </div>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderPaymentDetailsBox() {
+      const { total } = calculateTotals();
+      const totalFormatted = formatRupiah(total);
+
+      if (state.paymentMethod === 'ewallet') {
+        const ewallets = {
+          GoPay: { number: '0812-8890-4410', owner: 'NOURA Official Store' },
+          OVO: { number: '0812-8890-4411', owner: 'NOURA Official Store' },
+          DANA: { number: '0857-4420-9918', owner: 'NOURA Official Store' },
+          ShopeePay: { number: '0813-7761-3305', owner: 'NOURA Official Store' }
+        };
+        const selectedEwallet = ewallets[state.ewalletApp] || ewallets.GoPay;
+
+        return `
+          <div class="mt-4 p-4 rounded-xl bg-nourabg border border-stone-200/80 space-y-3">
+            <div class="text-xs font-semibold text-nouraink">Pilih E-Wallet Tujuan</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${Object.keys(ewallets).map(app => `
+                <button type="button" onclick="selectEwalletApp('${app}')" class="px-3 py-2 rounded-lg text-xs font-medium border transition ${
+                  state.ewalletApp === app
+                    ? 'bg-nouragreen text-white border-nouragreen'
+                    : 'bg-white text-nouraink border-stone-200 hover:border-nouragreen-mid'
+                }">${app}</button>
+              `).join('')}
+            </div>
+
+            <div class="bg-white rounded-lg border border-stone-200/80 p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-nouraink-muted">Nomor ${state.ewalletApp} Tujuan (a.n. ${selectedEwallet.owner})</div>
+                <div class="font-mono text-sm font-bold text-nouraink mt-0.5">${selectedEwallet.number}</div>
+              </div>
+              <button type="button" onclick="copyText('${selectedEwallet.number}', 'Nomor ${state.ewalletApp} disalin')" class="text-xs font-semibold text-nouragreen hover:underline shrink-0">
+                Salin
+              </button>
+            </div>
+
+            <p class="text-[11px] text-nouraink-subtle">
+              Transfer saldo ${state.ewalletApp} sebesar <strong class="text-nouraink">${totalFormatted}</strong> ke nomor di atas sebelum klik Bayar Sekarang.
+            </p>
+          </div>
+        `;
+      }
+
+      if (state.paymentMethod === 'transfer') {
+        const banks = {
+          BCA: { rek: '1234 5678 90', atasNama: 'NOURA Sehat Nusantara' },
+          Mandiri: { rek: '1370 0987 6543 2', atasNama: 'NOURA Sehat Nusantara' },
+          BNI: { rek: '0891 2345 67', atasNama: 'NOURA Sehat Nusantara' },
+          BRI: { rek: '0341 0100 2345 567', atasNama: 'NOURA Sehat Nusantara' }
+        };
+        const selectedBank = banks[state.bankName] || banks.BCA;
+
+        return `
+          <div class="mt-4 p-4 rounded-xl bg-nourabg border border-stone-200/80 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-nouraink">Pilih Bank Tujuan</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${Object.keys(banks).map(b => `
+                  <button type="button" onclick="selectBank('${b}')" class="px-2.5 py-1 rounded-md text-xs font-semibold border transition ${
+                    state.bankName === b
+                      ? 'bg-nouragreen text-white border-nouragreen'
+                      : 'bg-white text-nouraink border-stone-200 hover:border-nouragreen-mid'
+                  }">${b}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-lg border border-stone-200/80 p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-nouraink-muted">No. Rekening ${state.bankName} (a.n. ${selectedBank.atasNama})</div>
+                <div class="font-mono text-sm font-bold text-nouraink mt-0.5">${selectedBank.rek}</div>
+              </div>
+              <button type="button" onclick="copyText('${selectedBank.rek}', 'Nomor rekening disalin')" class="text-xs font-semibold text-nouragreen hover:underline shrink-0">
+                Salin
+              </button>
+            </div>
+
+            <p class="text-[11px] text-nouraink-subtle">
+              Transfer tepat <strong class="text-nouraink">${totalFormatted}</strong> sebelum pesanan diproses.
+            </p>
+          </div>
+        `;
+      }
+
+      if (state.paymentMethod === 'qris') {
+        return `
+          <div class="mt-4 p-4 rounded-xl bg-nourabg border border-stone-200/80 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-28 h-28 rounded-xl bg-white border border-stone-200 p-2 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full text-nouraink" fill="currentColor">
+                <rect x="6" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="14" y="14" width="10" height="10"/>
+                <rect x="68" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="76" y="14" width="10" height="10"/>
+                <rect x="6" y="68" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="14" y="76" width="10" height="10"/>
+                <rect x="42" y="10" width="8" height="8"/>
+                <rect x="42" y="24" width="8" height="14"/>
+                <rect x="10" y="42" width="14" height="8"/>
+                <rect x="32" y="42" width="18" height="8"/>
+                <rect x="58" y="42" width="12" height="8"/>
+                <rect x="78" y="42" width="14" height="8"/>
+                <rect x="42" y="58" width="10" height="12"/>
+                <rect x="60" y="58" width="16" height="8"/>
+                <rect x="82" y="58" width="10" height="16"/>
+                <rect x="44" y="78" width="14" height="14"/>
+                <rect x="66" y="76" width="26" height="8"/>
+                <rect x="66" y="88" width="12" height="6"/>
+              </svg>
+            </div>
+            <div class="space-y-1.5 text-center sm:text-left">
+              <div class="text-xs font-bold uppercase tracking-wider text-nouragreen">NMID: ID1026NOURA001</div>
+              <div class="text-sm font-semibold text-nouraink">Scan QRIS untuk membayar ${totalFormatted}</div>
+              <p class="text-xs text-nouraink-muted leading-relaxed">
+                Buka aplikasi bank atau e-wallet pendukung QRIS, pindai kode di samping, lalu pastikan nominal sesuai sebelum konfirmasi.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      // COD
+      return `
+        <div class="mt-4 p-4 rounded-xl bg-nourabg border border-stone-200/80 space-y-1.5">
+          <div class="text-xs font-semibold text-nouraink">Pembayaran Tunai saat Paket Tiba (COD)</div>
+          <p class="text-xs text-nouraink-muted leading-relaxed">
+            Siapkan uang pas sebesar <strong class="text-nouraink">${totalFormatted}</strong> saat kurir mengantarkan pesanan ke alamat tujuanmu. Pastikan nomor WhatsApp aktif agar kurir mudah menghubungi.
+          </p>
+        </div>
+      `;
+    }
+
+    
+function renderPayment() {
+  const { ongkir, discount, total } = calculateTotals();
+
+  const methods = [
+    { id: 'transfer', title: 'Transfer Bank', desc: 'BCA, Mandiri, BNI, BRI' },
+    { id: 'ewallet', title: 'E-Wallet', desc: 'GoPay, OVO, DANA, ShopeePay' },
+    { id: 'qris', title: 'QRIS', desc: 'Scan dengan aplikasi pembayaran apa pun' },
+    { id: 'cod', title: 'Bayar di Tempat (COD)', desc: 'Tersedia untuk area tertentu' }
+  ];
+
+  let methodDetailSummary =
+    methods.find(m => m.id === state.paymentMethod)?.title || 'Transfer Bank';
+
+  if (state.paymentMethod === 'transfer') {
+    methodDetailSummary += ` (${state.bankName})`;
+  }
+
+  if (state.paymentMethod === 'ewallet') {
+    methodDetailSummary += ` (${state.ewalletApp})`;
+  }
+
+  return `
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10">
+
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-nouraink">
+        Pembayaran
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-2.5 mt-5 mb-8 text-xs font-medium">
+        <button onclick="navigate('keranjang')" class="bg-nouragreen-tint text-nouragreen px-3.5 py-1.5 rounded-full">
+          Keranjang
+        </button>
+        <span class="text-nouraink-subtle">›</span>
+        <span class="${!state.orderCompleted ? 'bg-nouragreen-mid text-white' : 'bg-nouragreen-tint text-nouragreen'} px-3.5 py-1.5 rounded-full font-semibold">
+          Pembayaran
+        </span>
+        <span class="text-nouraink-subtle">›</span>
+        <span class="${state.orderCompleted ? 'bg-nouragreen-mid text-white font-semibold' : 'bg-nouracard border border-stone-200 text-nouraink-muted'} px-3.5 py-1.5 rounded-full">
+          Selesai
+        </span>
+      </div>
+
+      ${state.orderCompleted ? `
+        <div class="bg-nouracard rounded-3xl border border-stone-200/80 p-8 sm:p-12 text-center max-w-xl mx-auto space-y-4">
+
+          <div class="w-12 h-12 rounded-full bg-nouragreen-tint text-nouragreen font-bold text-lg flex items-center justify-center mx-auto">
+            ✓
+          </div>
+
+          <h2 class="font-serif text-3xl font-semibold text-nouraink">
+            Pesanan Berhasil Dibuat
+          </h2>
+
+          <p class="text-sm font-semibold text-nouragreen">
+            Kode Pesanan: ${state.orderCode || '-'}
+          </p>
+
+          <p class="text-sm text-nouraink-muted leading-relaxed">
+            Metode terpilih:
+            <strong class="text-nouraink">${methodDetailSummary}</strong>.
+            Terima kasih telah membeli produk NOURA.
+          </p>
+
+          <p class="text-xs text-nouraink-muted">
+            Status pembayaran: Menunggu konfirmasi.
+          </p>
+
+          <button onclick="navigate('home')" class="bg-nouragreen-mid hover:bg-nouragreen text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition">
+            Kembali ke Beranda
+          </button>
+
+        </div>
+      ` : `
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <div class="lg:col-span-8 space-y-6">
+
+            <!-- INFORMASI PENGIRIMAN -->
+            <div class="bg-nouracard rounded-2xl border border-stone-200/80 p-6 sm:p-7">
+
+              <h2 class="font-serif text-xl font-semibold text-nouraink mb-5">
+                Informasi Pengiriman
+              </h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                  <label class="block text-xs font-medium text-nouraink mb-1.5">
+                    Nama Lengkap
+                  </label>
+                  <input id="checkoutName" type="text" placeholder="Masukkan nama lengkap" class="w-full border border-stone-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-nouragreen" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-nouraink mb-1.5">
+                    No. WhatsApp
+                  </label>
+                  <input id="checkoutWa" type="text" placeholder="08xx xxxx xxxx" class="w-full border border-stone-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-nouragreen" />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-nouraink mb-1.5">
+                    Alamat Lengkap
+                  </label>
+                  <input id="checkoutAddress" type="text" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan" class="w-full border border-stone-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-nouragreen" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-nouraink mb-1.5">
+                    Kota / Kabupaten
+                  </label>
+                  <input id="checkoutCity" type="text" placeholder="Pilih kota" class="w-full border border-stone-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-nouragreen" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-nouraink mb-1.5">
+                    Kode Pos
+                  </label>
+                  <input id="checkoutPostal" type="text" maxlength="5" placeholder="5 digit" class="w-full border border-stone-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-nouragreen" />
+                </div>
+
+              </div>
+            </div>
+
+            <!-- METODE PEMBAYARAN -->
+            <div class="bg-nouracard rounded-2xl border border-stone-200/80 p-6 sm:p-7">
+
+              <h2 class="font-serif text-xl font-semibold text-nouraink mb-5">
+                Metode Pembayaran
+              </h2>
+
+              <div class="space-y-3">
+
+                ${methods.map(m => {
+                  const active = state.paymentMethod === m.id;
+
+                  return `
+                    <div class="rounded-xl border transition p-4 ${
+                      active
+                        ? 'bg-nouragreen-tint/40 border-nouragreen-mid'
+                        : 'bg-nouracard border-stone-200 hover:border-stone-300'
+                    }">
+
+                      <button type="button" onclick="selectPaymentMethod('${m.id}')" class="w-full text-left flex items-center gap-3.5">
+
+                        <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${active ? 'border-nouragreen-mid' : 'border-stone-300'}">
+                          ${active ? '<span class="w-2 h-2 rounded-full bg-nouragreen-mid"></span>' : ''}
+                        </span>
+
+                        <div>
+                          <div class="text-sm font-semibold text-nouraink">
+                            ${m.title}
+                          </div>
+                          <div class="text-xs text-nouraink-muted">
+                            ${m.desc}
+                          </div>
+                        </div>
+
+                      </button>
+
+                      ${active ? renderPaymentDetailsBox() : ''}
+
+                    </div>
+                  `;
+                }).join('')}
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RINGKASAN PESANAN -->
+          <div class="lg:col-span-4">
+
+            <div class="bg-nouracard rounded-2xl border border-stone-200/80 p-6 space-y-4">
+
+              <h2 class="font-serif text-xl font-semibold text-nouraink">
+                Pesananmu
+              </h2>
+
+              <div class="space-y-2.5 text-sm border-b border-stone-200/80 pb-4">
+
+                ${state.cart.map(item => {
+                  const p = PRODUCTS.find(pr => pr.id === item.productId);
+
+                  return `
+                    <div class="flex justify-between text-nouraink-muted">
+                      <span>${p ? p.name : item.productId} ×${item.qty}</span>
+                      <span class="text-nouraink font-medium">
+                        ${formatRupiah(item.price * item.qty)}
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+
+              </div>
+
+              <div class="space-y-2 text-sm border-b border-stone-200/80 pb-4">
+
+                <div class="flex justify-between text-nouraink-muted">
+                  <span>Ongkos kirim</span>
+                  <span class="text-nouraink font-medium">
+                    ${ongkir === 0 ? 'Gratis' : formatRupiah(ongkir)}
+                  </span>
+                </div>
+
+                ${state.promoApplied ? `
+                  <div class="flex justify-between text-nouragreen">
+                    <span>Diskon (${state.promoCode})</span>
+                    <span class="font-medium">
+                      −${formatRupiah(discount)}
+                    </span>
+                  </div>
+                ` : ''}
+
+              </div>
+
+              <div class="flex justify-between items-center">
+                <span class="font-semibold text-sm text-nouraink">
+                  Total
+                </span>
+                <span class="font-bold text-lg text-nouraink">
+                  ${formatRupiah(total)}
+                </span>
+              </div>
+
+              <button
+                id="checkoutSubmit"
+                onclick="completeOrder()"
+                ${state.isSubmitting ? 'disabled' : ''}
+                class="w-full bg-nouragreen-mid hover:bg-nouragreen disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 rounded-lg transition"
+              >
+                ${state.isSubmitting ? 'Memproses Pesanan...' : 'Bayar Sekarang'}
+              </button>
+
+              <p class="text-[11px] text-center text-nouraink-subtle">
+                Pesanan akan dicatat dan menunggu konfirmasi pembayaran.
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+      `}
+    </section>
+  `;
+}
+
+
+// HANDLER INTERAKSI
+function setCategory(cat) {
+  state.category = cat;
+  render();
+}
+
+function setSort(val) {
+  state.sortBy = val;
+  render();
+}
+
+function selectSize(sz) {
+  state.selectedSize = sz;
+  render();
+}
+
+function changeDetailQty(delta) {
+  state.detailQty = Math.max(1, state.detailQty + delta);
+  render();
+}
+
+function setDetailTab(tab) {
+  state.detailTab = tab;
+  render();
+}
+
+function updateCartQty(idx, delta) {
+  const item = state.cart[idx];
+  if (!item) return;
+
+  const next = item.qty + delta;
+
+  if (next <= 0) {
+    state.cart.splice(idx, 1);
+  } else {
+    const product = PRODUCTS.find(p => p.id === item.productId);
+    const variant = product?.variants?.find(v => v.label === item.variant);
+
+    if (variant && next > Number(variant.stock)) {
+      alert('Jumlah pembelian melebihi stok yang tersedia.');
+      return;
+    }
+
+    item.qty = next;
+  }
+
+  updateCartBadge();
+  render();
+}
+
+function removeCartItem(idx) {
+  state.cart.splice(idx, 1);
+  updateCartBadge();
+  render();
+}
+
+function applyPromo() {
+  const input = document.getElementById('promo-input');
+  const code = (input ? input.value : '').trim().toUpperCase();
+
+  if (code === 'NOURA10') {
+    state.promoCode = code;
+    state.promoApplied = true;
+    showToast('Kode promo NOURA10 diterapkan');
+  } else if (!code) {
+    state.promoApplied = false;
+    state.promoCode = '';
+    showToast('Kode promo dikosongkan');
+  } else {
+    showToast('Kode promo tidak dikenali');
+  }
+
+  render();
+}
+
+function selectPaymentMethod(id) {
+  state.paymentMethod = id;
+  render();
+}
+
+function selectEwalletApp(app) {
+  state.ewalletApp = app;
+  render();
+}
+
+function selectBank(bank) {
+  state.bankName = bank;
+  render();
+}
+
+function copyText(text, msg) {
+  navigator.clipboard?.writeText(text);
+  showToast(msg);
+}
+
+
+// PROSES CHECKOUT KE DATABASE
+async function completeOrder() {
+  if (state.isSubmitting) return;
+
+  const name = document.getElementById('checkoutName')?.value.trim();
+  const wa = document.getElementById('checkoutWa')?.value.trim();
+  const address = document.getElementById('checkoutAddress')?.value.trim();
+  const city = document.getElementById('checkoutCity')?.value.trim();
+  const postalCode = document.getElementById('checkoutPostal')?.value.trim();
+
+  if (!name || !wa || !address || !city || !postalCode) {
+    alert('Mohon lengkapi semua informasi pengiriman.');
+    return;
+  }
+
+  if (!/^[0-9]{5}$/.test(postalCode)) {
+    alert('Kode pos harus terdiri dari 5 angka.');
+    return;
+  }
+
+  if (!state.cart.length) {
+    alert('Keranjang masih kosong.');
+    return;
+  }
+
+  let paymentProvider = null;
+
+  if (state.paymentMethod === 'transfer') {
+    paymentProvider = state.bankName;
+  } else if (state.paymentMethod === 'ewallet') {
+    paymentProvider = state.ewalletApp;
+  } else if (state.paymentMethod === 'qris') {
+    paymentProvider = 'QRIS';
+  }
+
+  const payload = {
+    customer: {
+      name: name,
+      wa: wa,
+      address: address,
+      city: city,
+      postal_code: postalCode
+    },
+
+    payment_method: state.paymentMethod,
+    payment_provider: paymentProvider,
+
+    promo_code: state.promoApplied ? state.promoCode : '',
+
+    items: state.cart.map(item => ({
+      productId: item.productId,
+      variant: item.variant,
+      qty: item.qty
+    }))
+  };
+
+  state.isSubmitting = true;
+
+  const button = document.getElementById('checkoutSubmit');
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Memproses Pesanan...';
+  }
+
+  try {
+    const response = await fetch('api/checkout.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.message || 'Pesanan gagal dibuat.');
+    }
+
+    state.orderCode = result.order_code;
+    state.orderCompleted = true;
+    state.cart = [];
+    state.promoApplied = false;
+    state.promoCode = '';
+    state.isSubmitting = false;
+
+    updateCartBadge();
+    render();
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+
+  } catch (error) {
+    state.isSubmitting = false;
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = 'Bayar Sekarang';
+    }
+
+    alert(error.message || 'Terjadi kesalahan saat membuat pesanan.');
+  }
+}
+
+// RENDER HALAMAN
+function render() {
+  const app = document.getElementById('app');
+
+  if (state.page === 'about') {
+    app.innerHTML = renderAbout();
+  } else if (state.page === 'katalog') {
+    app.innerHTML = renderKatalog();
+  } else if (state.page === 'detail') {
+    app.innerHTML = renderDetail();
+  } else if (state.page === 'keranjang') {
+    app.innerHTML = renderKeranjang();
+  } else if (state.page === 'payment') {
+    app.innerHTML = renderPayment();
+  } else {
+    app.innerHTML = renderHome();
+  }
+}
+
+// Init
+(async function initNoura() {
+  await loadProductsFromDatabase();
+
+  updateCartBadge();
+  navigate('home');
+})();
+  </script>
+</body>
+</html>
