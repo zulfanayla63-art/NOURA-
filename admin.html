@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Pesanan – NOURA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<section id="login" class="login">
+  <form id="lf" class="card box">
+    <div class="brand"><i class="dot"></i>NOURA <small>Admin</small></div>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="pw">Kata sandi</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="le" role="alert"></p>
+    <button class="btn" type="submit">Masuk</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><i class="dot"></i>NOURA <small>Admin</small></div>
+    <div class="acts"><button class="btn ghost" id="seed">Muat data contoh</button><button class="btn ghost" id="out">Keluar</button></div>
+  </header>
+  
+<main class="wrap">
+  <h1>Dashboard Admin</h1>
+
+  <div class="tabs menu-admin">
+    <button class="chip on" id="menuPesanan" type="button">
+      Kelola Pesanan
+    </button>
+    <button class="chip" id="menuProduk" type="button">
+      Kelola Produk
+    </button>
+  </div>
+
+  <!-- HALAMAN KELOLA PESANAN -->
+  <section id="halamanPesanan">
+    <h2 class="judul-menu">Kelola Pesanan</h2>
+    <div class="stats" id="stats"></div>
+
+    <div class="bar">
+      <div class="tabs" id="tabs"></div>
+      <input id="q" type="search"
+        placeholder="Cari ID atau nama pelanggan"
+        aria-label="Cari pesanan">
+    </div>
+
+    <div class="card tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>Pesanan</th>
+            <th>Pelanggan</th>
+            <th>Pembayaran</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- HALAMAN KELOLA PRODUK -->
+  <section id="halamanProduk" hidden>
+    <h2 class="judul-menu">Kelola Produk</h2>
+    <div class="bar">
+      <p>Daftar produk NOURA</p>
+      <button class="btn" id="tambahProduk" type="button">
+        + Tambah Produk
+      </button>
+    </div>
+
+    <div class="card tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Stok</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="produkRows">
+          <tr>
+            <td colspan="6" class="empty">
+              Produk sedang dimuat...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+   
+<!-- FORM TAMBAH PRODUK -->
+<div id="formProduk" class="card box" hidden>
+  <h2>Tambah Produk Baru</h2>
+
+  <form id="formTambahProduk">
+
+    <label for="namaProduk">Nama Produk</label>
+    <input id="namaProduk" type="text" required>
+
+    <label for="kategoriProduk">Kategori</label>
+    <select id="kategoriProduk" required>
+      <option value="">Pilih kategori</option>
+    </select>
+
+    <label for="slugDesc">Deskripsi Singkat</label>
+    <input id="slugDesc" type="text" maxlength="160" required>
+
+    <label for="deskripsiProduk">Deskripsi Produk</label>
+    <textarea id="deskripsiProduk" rows="4" required></textarea>
+
+    <label for="komposisiProduk">Komposisi</label>
+    <textarea id="komposisiProduk" rows="3"></textarea>
+
+    <label for="kaloriProduk">Kalori (kkal)</label>
+    <input id="kaloriProduk" type="number" min="0">
+
+    <label for="proteinProduk">Protein (gram)</label>
+    <input id="proteinProduk" type="number" min="0" step="0.1">
+
+    <label for="gulaProduk">Gula (gram)</label>
+    <input id="gulaProduk" type="number" min="0" step="0.1">
+
+    <label>
+      <input id="bestSellerProduk" type="checkbox">
+      Tandai sebagai Best Seller
+    </label>
+
+    <h3>Varian Produk</h3>
+
+    <div id="daftarVarian">
+      <div class="varian-item">
+        <label>Ukuran / Label Varian</label>
+        <input class="varian-label" type="text"
+          placeholder="Contoh: 250 g" required>
+
+        <label>Harga (Rp)</label>
+        <input class="varian-harga" type="number"
+          min="0" placeholder="45000" required>
+
+        <label>Stok</label>
+        <input class="varian-stok" type="number"
+          min="0" placeholder="100" required>
+      </div>
+    </div>
+
+    <button type="button" class="btn ghost" id="tambahVarian">
+      + Tambah Varian
+    </button>
+
+    <p class="err" id="pesanProduk"></p>
+
+    <div class="foot">
+      <button type="submit" class="btn">Simpan Produk</button>
+      <button type="button" class="btn ghost" id="batalProduk">
+        Batal
+      </button>
+    </div>
+
+  </form>
+</div>
+</section>
+</main>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="admin.js"></script>
+<script>
+if(typeof gate!=='function')document.body.innerHTML='<div style="font:16px/1.6 sans-serif;padding:40px;max-width:560px"><b>File js/admin.js tidak termuat.</b><br>Pastikan strukturnya seperti ini (satu folder dengan admin.html):<pre>admin.html\ncss/admin.css\njs/admin.js</pre>Cek juga tab Network (F12) untuk melihat file mana yang 404.</div>';
+</script>
+</body>
+</html>
